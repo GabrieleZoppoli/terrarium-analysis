@@ -1,7 +1,7 @@
 # Design Spec — Cooling Mist (peak-hour evaporative punch)
 
 - **Date:** 2026-06-27
-- **Status:** APPROVED 2026-06-27 — implementing (MIST_LEN=45 s, DAILY_CAP=3, WINDOW 08:00–20:00, no RH ceiling)
+- **Status:** DEPLOYED + verified live 2026-06-27 (MIST_LEN=45 s, DAILY_CAP=3, WINDOW 08:00–20:00, no RH ceiling)
 - **Related:** `mist-burst-ab-2026-05-31` (active 10/20 s A/B), `nr-changes-2026-06-26` (`mist_long`), front-door-insulation (sibling cooling lever), blog Post 5 (evaporative cooling), `incident-2026-06-27-false-freezer-alerts` (freezer daytime gate).
 
 ## 1. Motivation
@@ -60,3 +60,13 @@ The operator has repeatedly observed misting cooling the cabinet **even at high 
 
 ## Decided (2026-06-27)
 - `MIST_LEN` = 45 s, `DAILY_CAP` = 3 cooling mists/day, `WINDOW` = 08:00–20:00, no RH ceiling.
+
+## Deployment (2026-06-27, LIVE)
+Hot-deployed via the NR admin API (`POST /flows`, type `nodes`) — no restart, existing control untouched. Backup: `~/.node-red/flows_backup_20260627_before_coolmist.json`.
+
+New nodes on the **Humidity tab** (`1bbee654a669e6d5`):
+`coolmist_tick_001` (inject, 30 s) → `coolmist_trigger_001` (function: gates + date-keyed daily counter + 60 min cooldown) → [`on mister` `1576519cb390dfb9`, `mistlong_on_001`, `coolmist_on_log_001`, `coolmist_offdelay_001` (delay 45 s)] → off path [`off mister` `20105c065a720527`, `mistlong_off_001`, `coolmist_off_log_001`]; logging via `coolmist_influx_001` → measurement **`cooling_mist`** (1 on / 0 off).
+
+**Tuning:** edit the `const`s at the top of `Cooling Mist Trigger` (`DAILY_CAP`, `COOLDOWN_MS`, `TRIGGER_T`); `MIST_LEN` = the `coolmist_offdelay_001` delay timeout. Re-deploy via the editor or `POST /flows`.
+
+**First live fire verified:** 16:14:16 CEST at T=24.43 °C → mister ON (verified) → OFF at +47 s → `cooling_mist`/`mist_long` 1→0 logged → Tapo polled OFF. Bounded 1/3 today.
