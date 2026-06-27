@@ -1,0 +1,90 @@
+============================================================
+MAXIMUM COOLING CAPACITY TEST — REPORT
+============================================================
+  Source: /tmp/cooling_test_times.txt
+
+Test window: 2026-02-28 18:47 → 2026-03-01 04:42
+Duration: 9.9 hours
+Query window: ±2h padding
+
+  local_temperature: 716 points
+  room_temperature: 1424 points
+  local_humidity: 716 points
+  target_humidity: NO DATA
+  fan_speed: 716 points
+  freezer_status: 716 points
+  fan_pwm_outlet: 320 points
+  fan_pwm_impeller: 320 points
+  fan_pwm_freezer: 15 points
+  fan_pwm_circulation: 15 points
+  light_status: 716 points
+  room_humidity: 1424 points
+  vpd: 716 points
+  wbt_shutdown_active: 716 points
+  power_consumption: 358 points
+  mister_status: 716 points
+
+============================================================
+STATISTICS (during test window)
+============================================================
+  Terrarium Temperature (°C):
+    Start: 17.86  End: 13.58
+    Min: 13.58  Max: 18.02  Mean: 14.81
+  Room Temperature (°C):
+    Start: 21.59  End: 21.38
+    Min: 20.79  Max: 22.07  Mean: 21.63
+  Terrarium Humidity (%):
+    Start: 84.04  End: 85.86
+    Min: 84.04  Max: 91.83  Mean: 88.63
+  VPD (kPa):
+    Start: 0.33  End: 0.22
+    Min: 0.13  Max: 0.33  Mean: 0.19
+
+  Temperature Differential:
+    Start: -3.77°C below room
+    Min terrarium: 13.58°C (Δ = -8.05°C below room mean)
+    Max cooling achieved: 8.05°C below room average
+    Total temperature drop: 4.28°C over 9.9h
+    Average cooling rate: 0.43°C/hr
+    Time to minimum: 9.8h (04:33)
+
+Generating charts...
+
+Chart saved: /home/pi/terrarium-analysis/cooling_test_2026-02-28_report.png
+Report saved: /home/pi/terrarium-analysis/cooling_test_2026-02-28_report.txt
+Paper note saved: /home/pi/terrarium-analysis/cooling_test_2026-02-28_paper_note.md
+AOS note saved: /home/pi/terrarium-analysis/cooling_test_2026-02-28_aos_note.md
+CPN note saved: /home/pi/terrarium-analysis/cooling_test_2026-02-28_cpn_note.md
+
+=== OUTPUT FILES ===
+  Chart:      /home/pi/terrarium-analysis/cooling_test_2026-02-28_report.png
+  Stats:      /home/pi/terrarium-analysis/cooling_test_2026-02-28_report.txt
+  HardwareX:  /home/pi/terrarium-analysis/cooling_test_2026-02-28_paper_note.md
+  AOS:        /home/pi/terrarium-analysis/cooling_test_2026-02-28_aos_note.md
+  CPN/ICPS:   /home/pi/terrarium-analysis/cooling_test_2026-02-28_cpn_note.md
+
+============================================================
+MULTI-TEST COMPARISON & FINAL MANUSCRIPTS
+============================================================
+
+  --- Test 1 (Feb 26) ---
+    18.8 → 12.3°C (room 22.6°C, Δ=10.3°C, 9.5h)
+    PLATEAU: 15.8°C for 45min (h 3.0–3.8), rate before=-0.5, after=-2.3 °C/hr
+
+  --- Test 2 (Feb 27) ---
+    18.8 → 15.2°C (room 22.5°C, Δ=7.3°C, 4.2h)
+    PLATEAU: 15.4°C for 30min (h 3.2–3.7), rate before=-0.8, after=n/a °C/hr
+
+  --- Test 3 (Feb 28) ---
+    17.9 → 13.6°C (room 21.6°C, Δ=8.1°C, 9.9h)
+    No plateau detected
+
+  PLATEAU CONFIRMED across 2 tests:
+    Mean temperature: 15.6 ± 0.2°C
+    Mean duration: 38 min
+
+  Final HardwareX:  /home/pi/terrarium-analysis/cooling_test_final_paper_note.md
+  Final AOS:        /home/pi/terrarium-analysis/cooling_test_final_aos_note.md
+  Final CPN/ICPS:   /home/pi/terrarium-analysis/cooling_test_final_cpn_note.md
+
+  All final manuscripts generated.

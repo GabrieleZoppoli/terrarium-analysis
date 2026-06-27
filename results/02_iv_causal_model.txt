@@ -1,0 +1,137 @@
+Full dataset: 3265 rows
+Nighttime subset: 1353 rows
+Night A (fans off): 628 rows
+Night B (fans=80):  725 rows
+
+======================================================================
+SIMPLE A/B COMPARISON (nighttime only)
+======================================================================
+  humidity       : Night A=92.29, Night B=92.86, Δ=+0.57, t=3.85, p=0.0001 ***
+  fan_pwm        : Night A=201.87, Night B=192.65, Δ=-9.22, t=-5.27, p=0.0000 ***
+  temp_in        : Night A=15.63, Night B=15.29, Δ=-0.34, t=-4.52, p=0.0000 ***
+  temp_room      : Night A=21.76, Night B=21.66, Δ=-0.10, t=-3.95, p=0.0001 ***
+  humi_room      : Night A=59.24, Night B=59.86, Δ=+0.62, t=2.71, p=0.0068 **
+  freezer        : Night A=0.71, Night B=0.72, Δ=+0.00, t=0.13, p=0.8972 
+
+======================================================================
+STAGE 1: fan_pwm ~ night_B + temp_room + humi_room + freezer + hour_sin/cos
+======================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                fan_pwm   R-squared:                       0.152
+Model:                            OLS   Adj. R-squared:                  0.148
+Method:                 Least Squares   F-statistic:                     29.93
+Date:                Wed, 18 Feb 2026   Prob (F-statistic):           8.10e-34
+Time:                        21:13:15   Log-Likelihood:                -6588.4
+No. Observations:                1353   AIC:                         1.319e+04
+Df Residuals:                    1346   BIC:                         1.323e+04
+Df Model:                           6                                         
+Covariance Type:                  HC3                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const       -405.4399     52.790     -7.680      0.000    -508.906    -301.974
+night_B       -8.2235      1.735     -4.741      0.000     -11.623      -4.824
+temp_room     23.8685      2.502      9.541      0.000      18.965      28.772
+humi_room      1.2866      0.231      5.568      0.000       0.834       1.739
+freezer       -3.3077      3.176     -1.042      0.298      -9.532       2.917
+hour_sin      18.3451      2.379      7.711      0.000      13.682      23.008
+hour_cos      14.5374      4.857      2.993      0.003       5.018      24.057
+==============================================================================
+Omnibus:                      351.621   Durbin-Watson:                   0.045
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              881.162
+Skew:                          -1.380   Prob(JB):                    4.55e-192
+Kurtosis:                       5.830   Cond. No.                     4.31e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 4.31e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+  Instrument F-statistic: 22.5 (>10 = strong instrument)
+
+======================================================================
+IV/2SLS: humidity ~ fan_pwm[instrumented by night_B] + covariates
+======================================================================
+                          IV-2SLS Estimation Summary                          
+==============================================================================
+Dep. Variable:               humidity   R-squared:                      0.0962
+Estimator:                    IV-2SLS   Adj. R-squared:                 0.0922
+No. Observations:                1353   F-statistic:                    823.94
+Date:                Wed, Feb 18 2026   P-value (F-stat)                0.0000
+Time:                        21:13:15   Distribution:                  chi2(6)
+Cov. Estimator:                robust                                         
+                                                                              
+                             Parameter Estimates                              
+==============================================================================
+            Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
+------------------------------------------------------------------------------
+const          96.805     8.7813     11.024     0.0000      79.594      114.02
+temp_room     -0.7119     0.4997    -1.4245     0.1543     -1.6913      0.2676
+humi_room      0.3505     0.0271     12.940     0.0000      0.2974      0.4036
+freezer       -1.8265     0.2828    -6.4592     0.0000     -2.3807     -1.2723
+hour_sin      -0.7664     0.3924    -1.9533     0.0508     -1.5355      0.0026
+hour_cos      -2.1351     0.4814    -4.4353     0.0000     -3.0786     -1.1916
+fan_pwm       -0.0340     0.0171    -1.9877     0.0468     -0.0675     -0.0005
+==============================================================================
+
+Endogenous: fan_pwm
+Instruments: night_B
+Robust Covariance (Heteroskedastic)
+Debiased: False
+
+======================================================================
+OLS COMPARISON (same nighttime sample, no instrument)
+======================================================================
+  OLS  fan_pwm coef: +0.0150 [+0.0118, +0.0181]
+  IV   fan_pwm coef: -0.0340 [-0.0675, -0.0005]
+
+  OLS says +10 PWM → +0.15% humidity (biased: simultaneity)
+  IV  says +10 PWM → -0.34% humidity (causal estimate)
+
+======================================================================
+REDUCED FORM: humidity ~ night_B + covariates (no fan_pwm)
+======================================================================
+  night_B coefficient: +0.280 [+0.055, +0.504] p=0.0145
+
+  Interpretation: Night B (fans=80) vs Night A (fans=0) → +0.28% humidity
+  This is the intention-to-treat (ITT) effect.
+
+  Wald estimator (RF/FS): 0.2796 / -8.2235 = -0.0340 per PWM unit
+  = -0.340% humidity per +10 PWM (should match IV coefficient)
+
+======================================================================
+NIGHTLY AGGREGATES (one observation per night, avoids autocorrelation)
+======================================================================
+  14 complete nights
+  Night A: 6, Night B: 8
+
+  humidity       : A=92.5±1.1, B=92.6±1.4, Δ=+0.16, p=0.818 
+  fan_pwm        : A=202.2±4.4, B=178.3±65.2, Δ=-23.96, p=0.334 
+  temp_in        : A=15.9±1.0, B=15.5±0.7, Δ=-0.45, p=0.376 
+  temp_room      : A=22.0±0.8, B=21.8±0.5, Δ=-0.19, p=0.623 
+  humi_room      : A=59.7±5.0, B=60.2±2.7, Δ=+0.48, p=0.838 
+
+  Night-level OLS: humidity ~ night_B + temp_room + humi_room
+    night_B        : -0.109 [-1.302, +1.084] p=0.857
+    temp_room      : -0.749 [-3.307, +1.809] p=0.566
+    humi_room      : +0.274 [+0.043, +0.505] p=0.020
+    R² = 0.495
+
+======================================================================
+SUMMARY
+======================================================================
+
+  Method                        fan_pwm effect (per +10 PWM)
+  ─────────────────────────────────────────────────────────
+  OLS (biased)                  +0.150%  (simultaneity bias → positive)
+  IV/2SLS (causal)              -0.340%
+  Reduced form (Night B effect) +0.28% for 80 PWM increase
+  Nightly aggregate             +0.16% raw difference
+
+  The IV estimate should be interpreted as:
+  Each +10 PWM of fan speed CAUSES humidity to change by ~-0.34%
+
+  At 80 PWM (Night B level): -2.72% vs fans off
+

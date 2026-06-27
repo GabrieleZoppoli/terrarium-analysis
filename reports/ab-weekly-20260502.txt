@@ -1,0 +1,70 @@
+# Morning A/B Weekly Report — 2026-05-02 23:28
+Window: 04:00–13:00 CEST   Band: ±3.0%   Data since: 2026-04-15
+Treatment: A=255 PWM blast (even DoY), B=75 PWM gentle (odd DoY)
+
+Days included: 13
+  PRE-clean / Treatment A: 6 days
+  PRE-clean / Treatment B: 5 days
+  POST-clean / Treatment A: 1 days
+  POST-clean / Treatment B: 1 days
+
+--- Daily values ---
+       day treatment  treatment_A  local_humi  in_band_frac  room_humi  room_temp  post_clean
+2026-04-20         A            1      90.058         0.194     59.950     22.740           0
+2026-04-21         B            0      89.734         0.270     59.692     22.647           0
+2026-04-22         A            1      79.701         0.628     59.534     22.679           0
+2026-04-23         B            0      79.575         0.487     55.837     22.258           0
+2026-04-24         A            1      89.984         0.148     58.893     21.833           0
+2026-04-25         B            0      88.647         0.256     58.233     21.817           0
+2026-04-26         A            1      90.252         0.222     62.347     22.035           0
+2026-04-27         B            0      93.339         0.193     60.763     21.868           0
+2026-04-28         A            1      93.318         0.207     60.288     21.901           0
+2026-04-29         B            0      89.845         0.150     61.055     22.169           0
+2026-04-30         A            1      89.665         0.109     59.449     22.565           0
+2026-05-01         B            0      86.230         0.600     43.386     21.537           1
+2026-05-02         A            1      84.631         0.591     42.228     21.575           1
+
+--- Y1 = local_humi (window mean): local_humi ~ treatment_A + room_humi + room_temp + post_clean ---
+===============================================================================
+                  coef    std err          t      P>|t|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept      88.5727     84.353      1.050      0.324    -105.945     283.090
+treatment_A    -0.2422      2.079     -0.117      0.910      -5.037       4.552
+room_humi       1.6865      0.684      2.465      0.039       0.109       3.264
+room_temp      -4.5197      3.138     -1.440      0.188     -11.756       2.717
+post_clean     22.2149     12.226      1.817      0.107      -5.979      50.409
+===============================================================================
+R² = 0.565    σ_resid = 2.913
+Treatment A effect: -0.242  SE=2.079  p=0.910  95%CI=[-5.037, +4.552]
+
+Power (σ=2.913):
+  to detect Δ=0.500 % local_humi: ~533 days/arm
+  to detect Δ=1.000 % local_humi: ~134 days/arm
+  to detect Δ=2.000 % local_humi: ~34 days/arm
+
+--- Y2 = fraction within ±3.0% of target: in_band_frac ~ treatment_A + room_humi + room_temp + post_clean ---
+===============================================================================
+                  coef    std err          t      P>|t|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept      -0.4694      3.514     -0.134      0.897      -8.572       7.633
+treatment_A    -0.0109      0.087     -0.125      0.903      -0.211       0.189
+room_humi      -0.0377      0.028     -1.324      0.222      -0.103       0.028
+room_temp       0.1343      0.131      1.028      0.334      -0.167       0.436
+post_clean     -0.2104      0.509     -0.413      0.690      -1.385       0.964
+===============================================================================
+R² = 0.596    σ_resid = 0.121
+Treatment A effect: -0.011  SE=0.087  p=0.903  95%CI=[-0.211, +0.189]
+
+Power (σ=0.121):
+  to detect Δ=0.019 in-band fraction: ~674 days/arm
+  to detect Δ=0.056 in-band fraction: ~75 days/arm
+  to detect Δ=0.111 in-band fraction: ~19 days/arm
+
+In min/day: σ_resid_min=65.5 min
+  to detect Δ= 10 min/day in-band: ~674 days/arm
+  to detect Δ= 30 min/day in-band: ~75 days/arm
+  to detect Δ= 60 min/day in-band: ~19 days/arm
+
+--- VERDICT ---
+  Y1 local_humi         Treatment A: -0.242  p=0.910  (not significant)
+  Y2 in_band_frac       Treatment A: -0.011  p=0.903  (not significant)

@@ -1,0 +1,11 @@
+{
+  "n_cycles": 72,
+  "period_median_min": 28.5,
+  "duty_median": 0.7,
+  "amp_median_C": 0.65,
+  "band_on_C": 0.29,
+  "band_off_C": -0.23,
+  "hyst_config_C": 0.25,
+  "saturation_onset_demand_C": 10.5,
+  "capacity_ceiling_C": 8.9
+}

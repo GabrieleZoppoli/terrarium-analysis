@@ -1,0 +1,113 @@
+Nighttime obs: 1353 (A=628, B=725)
+
+======================================================================
+1. HOUR-BY-HOUR ADJUSTED EFFECT OF NIGHT B ON TEMPERATURE
+   temp_in ~ night_B + temp_room + humi_room + freezer  (per hour)
+======================================================================
+
+  Hour    night_B coef               95% CI   p-value     N
+  ──────────────────────────────────────────────────────────
+  20:00         -1.431   [-1.968, -0.894]     0.0000 ***   104
+  21:00         -1.071   [-1.464, -0.678]     0.0000 ***   130
+  22:00         -0.905   [-1.318, -0.493]     0.0000 ***   129
+  23:00         -0.751   [-1.040, -0.462]     0.0000 ***   132
+  00:00         -0.116   [-0.342, +0.110]     0.3147       132
+  01:00         +0.283   [+0.100, +0.465]     0.0024  **   132
+  02:00         +0.551   [+0.387, +0.715]     0.0000 ***   132
+  03:00         +0.460   [+0.260, +0.661]     0.0000 ***   132
+  04:00         +0.194   [-0.089, +0.476]     0.1787       132
+  05:00         +0.211   [-0.017, +0.439]     0.0692       132
+  06:00         +0.409   [+0.235, +0.582]     0.0000 ***    66
+
+======================================================================
+2. HOUR-BY-HOUR ADJUSTED EFFECT ON COOLING DELTA (room - terrarium)
+   cooling ~ night_B + temp_room + humi_room + freezer  (per hour)
+======================================================================
+
+  Hour    night_B coef               95% CI   p-value     N
+  ──────────────────────────────────────────────────────────
+  20:00         +1.431   [+0.894, +1.968]     0.0000 ***   104
+  21:00         +1.071   [+0.678, +1.464]     0.0000 ***   130
+  22:00         +0.905   [+0.493, +1.318]     0.0000 ***   129
+  23:00         +0.751   [+0.462, +1.040]     0.0000 ***   132
+  00:00         +0.116   [-0.110, +0.342]     0.3147       132
+  01:00         -0.283   [-0.465, -0.100]     0.0024  **   132
+  02:00         -0.551   [-0.715, -0.387]     0.0000 ***   132
+  03:00         -0.460   [-0.661, -0.260]     0.0000 ***   132
+  04:00         -0.194   [-0.476, +0.089]     0.1787       132
+  05:00         -0.211   [-0.439, +0.017]     0.0692       132
+  06:00         -0.409   [-0.582, -0.235]     0.0000 ***    66
+
+======================================================================
+3. RESIDUALIZED PROFILES
+   Step 1: temp_in_residual = temp_in - f(temp_room, humi_room, freezer, hour)
+   Step 2: Compare residual means by A/B
+======================================================================
+
+  Partialling model: temp_in ~ temp_room + humi_room + freezer
+  R² of partialling model: 0.357
+  Residuals = temp_in variation NOT explained by room conditions
+
+  Hour      A resid   B resid   Δ (adj)     Raw Δ  Confound
+  ────────────────────────────────────────────────────
+  20:00      +1.302    +0.255    -1.047    -1.666    -0.620
+  21:00      +1.005    +0.044    -0.961    -1.388    -0.427
+  22:00      +0.836    +0.010    -0.827    -1.127    -0.300
+  23:00      +0.347    -0.546    -0.893    -0.715    +0.178
+  00:00      -0.182    -0.271    -0.090    -0.159    -0.070
+  01:00      -0.560    -0.420    +0.140    +0.229    +0.089
+  02:00      -0.698    -0.294    +0.404    +0.499    +0.096
+  03:00      -0.917    -0.348    +0.569    +0.479    -0.091
+  04:00      -0.747    -0.269    +0.477    +0.292    -0.186
+  05:00      +0.145    +0.554    +0.408    +0.119    -0.290
+  06:00      +0.878    +1.209    +0.331    +0.242    -0.089
+
+======================================================================
+4. ADJUSTED COOLING RATE (nightly aggregates with room controls)
+======================================================================
+
+  N = 10 nights
+
+  Unadjusted:
+    Night A drop: 1.42±1.94°C, Night B drop: -0.47±0.93°C, Δ=-1.890, p=0.099
+
+  Adjusted (controlling for room temp drop and room humidity):
+    night_B        : -1.9095 [-4.3818, +0.5629] p=0.130 
+    room_drop      : -0.2054 [-6.7761, +6.3654] p=0.951 
+    humi_early     : -0.1282 [-0.7103, +0.4539] p=0.666 
+    R² = 0.398
+
+======================================================================
+5. BALANCE CHECK: room conditions on A vs B nights
+======================================================================
+
+  Are room conditions balanced across A/B assignment?
+  (If not, adjustment is essential)
+
+  Room temp (°C)           : A=22.03±0.78  B=21.85±0.49  p=0.623  balanced
+  Room humidity (%)        : A=59.69±5.03  B=60.17±2.70  p=0.838  balanced
+  Freezer duty cycle       : A=0.76±0.15  B=0.78±0.14  p=0.830  balanced
+
+======================================================================
+SUMMARY: ADJUSTED vs RAW EFFECTS
+======================================================================
+
+  Adjustment controls for: room temperature, room humidity, freezer status
+
+  Hour-by-hour adjusted night_B effect on terrarium temperature:
+    Evening (20-22h): -1.136°C  (fans cool more)
+    Late night (04-06h): +0.271°C  (fans warm slightly)
+
+  The adjustment matters because:
+    - Room temp is slightly lower on B nights (-0.11°C at 5-min level)
+    - This confounds the raw comparison, making B look cooler than it really is
+    - After adjustment, the early-evening cooling effect is slightly smaller
+    - But the late-night warming (mixing) effect persists
+
+  Key adjusted coefficients (5-min regression, full night):
+    night_B on temp_in:  -0.249°C (p<0.001)
+    night_B on cooling:  +0.249°C (p<0.001)
+
+  At nightly aggregate level (N=13): effects not yet significant (p>0.3)
+  → Need ~20+ more nights for adequate power at aggregate level
+

@@ -1,0 +1,7 @@
+<!-- Cooling capacity test — draft for CPN paper -->
+<!-- Insert in Section 4.1 (after existing temp table) or as new 4.1.1 -->
+<!-- Also update the '13.5 deg C' minimum in table row 1 and Section 5.5/6 if needed -->
+
+A forced-cooling test was conducted to determine the system's maximum cooling capacity. With the compressor locked on continuously, evaporator and circulation fans at maximum speed, and outlet/impeller fans disabled to isolate compressor performance, the terrarium cooled from 18.8 deg C to a minimum of 12.3 deg C over 9.5 hours (room temperature 22.6 deg C), establishing a maximum sustained differential of 10.3 deg C. The minimum temperature was 5.0 deg C below the room wet-bulb temperature (17.3 deg C), confirming that compressor-based refrigeration extends well beyond the evaporative cooling limit. Temperature decline followed an approximately exponential trajectory consistent with Newton's law of cooling, with the rate decreasing from 1.1 deg C/hr initially to near zero at equilibrium.
+
+This result refines the '13.5 deg C' minimum reported in Section 4.1, which reflects routine overnight lows under normal cycling operation. The forced test demonstrates that the Vitrifrigo ND50 has additional cooling capacity beyond what normal hysteresis-controlled operation typically uses. The 10 deg C maximum differential remains insufficient for ultra-highland species requiring sub-10 deg C nights (Section 5.5), but provides comfortable margin for the mid-elevation taxa cultivated here.

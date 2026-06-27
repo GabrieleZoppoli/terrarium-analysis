@@ -1,0 +1,40 @@
+{
+  "C_static_kJK": 217.0,
+  "C_static_band": [
+    201,
+    234
+  ],
+  "C_water_kJK": 111.0,
+  "C_acrylic_kJK": 100.0,
+  "C_dynamic_kJK": 101.0,
+  "C_dynamic_ci": [
+    91,
+    113
+  ],
+  "tau_night_min": 134.0,
+  "tau_night_ci": [
+    120,
+    150
+  ],
+  "tau_blackout_min": 136.0,
+  "dTmax_C": 8.9,
+  "dTmax_ci": [
+    8.6,
+    9.2
+  ],
+  "U_physics_WK": 12.6,
+  "U_front_pct": 42,
+  "Q_balance_W": 112,
+  "Q_datasheet_W": [
+    90,
+    135
+  ],
+  "P_comp_W": 96,
+  "COP_plug": 1.17,
+  "COP_datasheet": [
+    1.4,
+    1.7
+  ],
+  "blackout_pred_C": 27.56,
+  "blackout_obs_C": 27.55
+}

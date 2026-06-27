@@ -1,0 +1,11 @@
+MAXIMUM COOLING CAPACITY TEST — REPORT
+Generated: 2026-02-28 23:02
+Test window: 2026-02-26 18:47 → 2026-02-27 04:19
+Duration: 9.5 hours
+
+Terrarium temp: 18.8 → 12.3°C (min) → 15.0°C (end)
+Room temp mean: 22.6°C
+Max differential: 10.3°C below room
+Cooling rate: 0.68°C/hr
+Humidity: 86–94% (mean 89%)
+VPD: 0.097–0.257 kPa
