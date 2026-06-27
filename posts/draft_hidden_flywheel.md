@@ -2,7 +2,7 @@
 title: "The Hidden Flywheel: what a blackout taught us about the terrarium's thermal mass"
 date: 2026-06-25
 draft: true
-summary: "A 4-hour power cut became a free physics experiment. Counting every pot says the cabinet holds 217 kJ/K of thermal mass — but it behaves like only 101. The difference is the story."
+summary: "A 4-hour power cut became a free physics experiment. Counting every pot says the cabinet holds 223 kJ/K of thermal mass — but it behaves like only 101. The difference is the story."
 tags: ["thermal", "system-identification", "data", "regression"]
 ---
 
@@ -32,12 +32,14 @@ square pots of wet kanuma and long-fibre sphagnum for the helis, netted pots for
 Draculas, the thin film of standing water, the live moss. Thermal mass is really a water
 census, because water's heat capacity dwarfs everything else.
 
-The water comes to ~27 kg → **111 kJ/K**. That is the thermal mass — the *contents*. You might be
-tempted to add the acrylic too (the 10 mm walls are ~67 kg of plastic, another ~100 kJ/K), but the
-acrylic-plus-polystyrene envelope is the cabinet's **wall** — a boundary and a resistance — not
-internal mass. Whether a heavy wall sitting *inside* the insulation should count as thermal mass
-isn't obvious from a parts list. So let's not assume it — let's *measure* which mass the cabinet
-actually carries.
+The water comes to ~27 kg → **114 kJ/K**; the dry substrate, the *Phragmipedium*'s marble-and-dolomite
+pot, and the air add ~9 kJ/K more. That is the *contents*. Now add the acrylic — the 10 mm walls are
+~67 kg of plastic, another **~100 kJ/K** — and the bill of materials totals **223 kJ/K**. But should
+the acrylic count? It's a real puzzle, not a bookkeeping detail. The walls are heavy enough to be a
+serious flywheel *on paper* (as much capacity as all the water), yet they're also the cabinet's wall,
+sitting *inside* the 1 cm of polystyrene. Heat capacity that's *present* is not the same as heat
+capacity that *participates* — and a parts list can't tell them apart. So let's not assume; let's
+*measure* which mass the cabinet actually carries.
 
 ![Static census vs dynamic response](../figs/C_reconciliation.png)
 
@@ -59,13 +61,15 @@ freezer's on/off state, it reproduces the sawtooth to within ~0.2 °C.
 
 Two numbers fall straight out, with no assumptions about mass at all:
 
-- a **time constant of 133 minutes** (the cabinet's RC "memory"), and
+- a **time constant of 134 minutes** (the cabinet's RC "memory"), and
 - a **maximum depression of 8.9 °C** below room when the compressor runs flat out.
 
 That second number is a quiet triumph: two years ago a set of *manual* forced-cooling tests
 (three nights, compressor locked on) measured 8.1 °C. Here the same ceiling drops out of the
-ordinary night-to-night data — and extends to a whole curve, the depression actually *widening*
-as the room warms, because the little compressor keeps up.
+ordinary night-to-night data. The achieved depression even *grows* on the warmer nights — though
+much of that is sampling, not extra muscle: a warm night runs the compressor near 100 % duty, so
+the cabinet actually reaches its asymptote, while a mild low-duty night never gets there. The
+ceiling itself is close to fixed; the hot nights just let us see more of it.
 
 ![Cooling-capacity ceiling vs room temperature](../figs/cop_vs_room.png)
 
@@ -73,35 +77,39 @@ as the room warms, because the little compressor keeps up.
 
 Here's the test. A time constant is mass ÷ leak. We measured the leak independently from the
 geometry — 1 cm of extruded polystyrene and Mylar on five sides, bare 8 mm acrylic on the
-viewing front — and got **12.6 W/K** (the compressor's datasheet — cooling power ÷ measured
-depression — lands the same number within a few percent). Multiply by the measured 133-minute
-time constant and the thermal mass falls straight out: **~105 kJ/K.**
+viewing front — and got **12.6 W/K** (the compressor's datasheet route — cooling power ÷ measured
+depression — agrees at ~12.4 W/K, within its ±20 % spread). Multiply by the measured 134-minute
+time constant and the thermal mass falls straight out: **~101 kJ/K.**
 
-That is the water — essentially the contents alone. So the two roads **agree** at ~100–110 kJ/K:
-the parts-list census of the *water*, and the cabinet's own dynamics. The 67 kg acrylic shell
-behaves as **wall, not flywheel** — it sits inside the insulation, yet its heat capacity doesn't
-show up in how the interior moves. The water — the wet substrate, the saucers, the plants
-themselves — **is** the flywheel, and counting it alone was right from the start.
+That is the water alone, to within about ten percent. So the two genuinely
+independent roads **agree** at ~100–115 kJ/K: the parts-list census of the *water*, and the
+cabinet's own dynamics. The 67 kg acrylic shell behaves as **wall, not flywheel** — it sits inside
+the insulation, yet its heat capacity barely shows up in how the interior moves. Why? At night the
+air is nearly still, so it touches the smooth walls only across a sluggish boundary layer, while the
+wet substrate is spread *through* the air — enormous surface area, and it sets the humidity. The air
+feels the water intimately and the walls hardly at all. The water — the wet substrate, the saucers,
+the plants themselves — **is** the flywheel.
 
 ## The blackout, as the witness
 
-If that's right, it makes a falsifiable prediction. Take the time constant measured from
-hundreds of *freezer cycles*, and use it to predict a completely different event — the
-**blackout**, which the model never saw. Reconstruct the afternoon room temperature from the
-sensor's own readings either side of the outage (it died with everything else), let the cabinet
-drift passively, and see where it lands.
+If that's right, the blackout can do something better than confirm — it can *referee* between the
+two masses. Take the time constant from the night cycles and ask what the four-hour outage should
+have done. With the **dynamic** mass (~101 kJ/K) the cabinet relaxes at τ ≈ 134 min and should drift
+to about **27.6 °C** by the time power returned. With the **full static** mass (223 kJ/K) it would be
+three times as sluggish (τ ≈ 290 min), barely warming at all — undershooting the real endpoint by
+more than a degree. The two hypotheses make *visibly different* predictions.
 
 ![Blackout free-response prediction](../figs/blackout_retrodiction.png)
 
-Predicted endpoint: **27.56 °C**. Observed: **27.55 °C** — and the room itself was 28.25 °C at
-recovery, so the cabinet was still ~0.7 °C below ambient: it hadn't simply equilibrated. One caveat,
-stated plainly: the Pi was down for the *whole* outage, so we have only the two end-points, not the
-curve between them. The trajectory above is the *model's* — an exponential relaxation, checked
-against those endpoints and a room temperature reconstructed from the sensor's readings either side
-of the gap. Within that reconstruction's ~±0.3 °C uncertainty the match is essentially exact. So the
-blackout doesn't weigh the mass from scratch; it **corroborates** — on a 4-hour daytime event, under
-completely different conditions — the very time constant the night cycles gave. That agreement across
-regimes is the reassuring part.
+The cabinet actually rose to **27.55 °C** — the room was 28.25 °C at recovery, so it was still ~0.7 °C
+below ambient: it hadn't simply equilibrated. That lands on the light-mass prediction and flatly
+rules out the heavy one. The acrylic did **not** charge up, even over four hours. One caveat, stated
+plainly: the Pi was down for the *whole* outage, so we have only the two end-points and a room
+trajectory reconstructed from the sensor's readings either side of the gap (good to ~±0.3 °C). I
+won't make much of the two-decimal coincidence on a one-point test — the force of it is the
+*direction*. The heavy-mass model misses by over a degree; the water-mass model lands inside the
+noise. The night cycles and the blackout, two completely different regimes, point to the same
+flywheel.
 
 ## What it costs, and what it buys
 
@@ -118,7 +126,7 @@ backup battery — every wet pot a thermal capacitor.
 
 ## The lesson
 
-A bill of materials is not a dynamical model. We had 217 kJ/K of *stuff* and ~101 kJ/K of
+A bill of materials is not a dynamical model. We had 223 kJ/K of *stuff* and ~101 kJ/K of
 *flywheel*, and only by watching the cabinet move — and by getting a free experiment from a power
 cut we'd never have run on purpose — could we tell the difference. The next three posts in this
 series lean on the same data foundation: the freezer's limit cycle, the lag network between every

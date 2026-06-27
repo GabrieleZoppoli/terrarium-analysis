@@ -1,10 +1,10 @@
 {
-  "C_static_kJK": 217.0,
+  "C_static_kJK": 223.0,
   "C_static_band": [
-    201,
-    234
+    206,
+    240
   ],
-  "C_water_kJK": 111.0,
+  "C_water_kJK": 114.0,
   "C_acrylic_kJK": 100.0,
   "C_dynamic_kJK": 101.0,
   "C_dynamic_ci": [

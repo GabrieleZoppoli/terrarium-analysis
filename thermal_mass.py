@@ -42,7 +42,18 @@ def census():
 
     bulk_water = (inv.LIVE_SPHAGNUM_WATER_KG + inv.STANDING_WATER_KG +
                   inv.PLANT_TISSUE_WATER_KG + inv.EPIPHYTE_TISSUE_WATER_KG)
-    total_water = water_kg + saucer_kg + bulk_water
+
+    # Phragmipedium kovachii — explicit (dense calcareous media, outside the POTS loop).
+    p = inv.PHRAG
+    p_fill_L = (math.pi * (p["diam_cm"] / 2.0) ** 2 * p["height_cm"]) / 1000.0 * p["fill_factor"]
+    phrag_water_kg = p_fill_L * p["vfrac_water"] * inv.WATER_RHO
+    phrag_mineral_kg = p_fill_L * p["vfrac_mineral"] * inv.MINERAL_RHO
+    phrag_charcoal_kg = p_fill_L * p["vfrac_charcoal"] * inv.CHARCOAL_RHO
+    phrag_bark_kg = p_fill_L * p["vfrac_bark"] * inv.BARK_RHO
+    C_mineral = (phrag_mineral_kg * inv.MINERAL_CP + phrag_charcoal_kg * inv.CHARCOAL_CP +
+                 phrag_bark_kg * inv.BARK_CP)
+
+    total_water = water_kg + saucer_kg + bulk_water + phrag_water_kg
 
     # air
     air_kg = inv.CHAMBER_VOL_L * inv.AIR_RHO_KG_PER_L
@@ -62,11 +73,11 @@ def census():
     C_water = total_water * inv.WATER_CP
     C_kanuma = kanuma_kg * inv.KANUMA_CP
     C_bark = bark_kg * inv.BARK_CP
-    C_solids = C_kanuma + C_bark
+    C_solids = C_kanuma + C_bark + C_mineral   # + Phrag marble/dolomite/charcoal
 
     C_total = C_water + C_solids + C_air + C_acrylic
     # uncertainty: ±20% on substrate water-fraction term (pot+saucer water dominant driver)
-    C_water_unc = (water_kg + saucer_kg) * inv.WATER_CP * inv.WFRAC_REL_UNC
+    C_water_unc = (water_kg + saucer_kg + phrag_water_kg) * inv.WATER_CP * inv.WFRAC_REL_UNC
     C_total_lo = C_total - C_water_unc
     C_total_hi = C_total + C_water_unc
 
@@ -84,6 +95,8 @@ def census():
         "total_water_kg": total_water, "kanuma_kg": kanuma_kg, "bark_kg": bark_kg,
         "air_kg": air_kg, "acrylic_kg": acr_kg,
         "C_water": C_water, "C_solids": C_solids, "C_air": C_air, "C_acrylic": C_acrylic,
+        "C_mineral": C_mineral, "phrag_water_kg": phrag_water_kg,
+        "phrag_mineral_kg": phrag_mineral_kg,
         "C_total": C_total, "C_lo": C_total_lo, "C_hi": C_total_hi,
         "C_fast_floor": C_air,
         "area_walls": area_walls, "area_front": area_front,
@@ -102,11 +115,13 @@ def _fmt(c):
     print(f"Bulk water (moss/veil/tissue/epiphyte) {r['bulk_water_kg']:6.2f} kg")
     print(f"TOTAL WATER ............ {r['total_water_kg']:8.2f} kg")
     print(f"Kanuma solids .......... {r['kanuma_kg']:8.2f} kg   Bark solids {r['bark_kg']:.2f} kg")
+    print(f"Phrag kovachii ......... mineral {r['phrag_mineral_kg']:5.2f} kg + water {r['phrag_water_kg']:.2f} kg"
+          f"   (C_mineral {r['C_mineral']:.1f} kJ/K)")
     print(f"Acrylic shell .......... {r['acrylic_kg']:8.2f} kg")
     print(f"Air .................... {r['air_kg']:8.2f} kg\n")
     print("--- Heat capacitance terms (kJ/K) ---")
     print(f"  C_water    = {r['C_water']:7.1f}")
-    print(f"  C_solids   = {r['C_solids']:7.1f}")
+    print(f"  C_solids   = {r['C_solids']:7.1f}   (kanuma/bark + Phrag mineral)")
     print(f"  C_air      = {r['C_air']:7.1f}   (fast-node floor)")
     print(f"  C_acrylic  = {r['C_acrylic']:7.1f}   (mostly slow body)")
     print(f"  --------------------")

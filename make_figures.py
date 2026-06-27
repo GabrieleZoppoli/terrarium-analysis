@@ -142,7 +142,7 @@ def main():
     cen = thermal_mass.census()
     C_phys, U_phys = cen["C_total"], cen["U_total"]
     may = td.build_grid("2026-05-11T22:00:00Z", "2026-06-01T22:00:00Z", cols=COLS)
-    rec = td.build_grid("2026-06-17T00:00:00Z", None, cols=COLS)
+    rec = td.build_grid("2026-06-17T00:00:00Z", "2026-06-26T00:00:00Z", cols=COLS)  # pinned pre-blackout/mist (was None=live) for reproducibility
     fit = tw.fit(may)
     d = tw._derive(fit["a"], fit["b"], fit["c"], C_phys, U_phys)
     pw = tw.night_power(may)

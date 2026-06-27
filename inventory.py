@@ -27,6 +27,15 @@ KANUMA_CP = 0.9    # kJ/kg/K
 BARK_RHO = 0.18    # kg/L dry
 BARK_CP = 1.4      # kJ/kg/K (woody)
 
+# Dense calcareous mineral media — Phragmipedium kovachii pot only. Marble (CaCO3
+# ~2.71 kg/L) + dolomite (CaMg(CO3)2 ~2.84) chips. P. kovachii is a calcicole, so the
+# alkaline mineral substrate is deliberate; being dense it carries real thermal mass
+# despite the small pot volume.
+MINERAL_RHO = 2.75   # kg/L  marble+dolomite mix
+MINERAL_CP = 0.90    # kJ/kg/K  calcite ~0.84 / dolomite ~0.93
+CHARCOAL_RHO = 0.35  # kg/L  dry horticultural charcoal bulk density
+CHARCOAL_CP = 1.0    # kJ/kg/K
+
 # Pots: (label, n, shape, dims, fill_factor, substrate, kanuma_vol_frac, saucer_diam_cm)
 #   square dims = (a, b, h) cm; round dims = (diam, h) cm
 POTS = [
@@ -40,6 +49,20 @@ POTS = [
     ("Utricularia 10cm",    3, "round",  (10, 10),     0.85, "moss",       0.0, None),
 ]
 SAUCER_WATER_DEPTH_CM = 1.0  # standing water under heli/Brocchinia saucers
+
+# Phragmipedium kovachii — single round 16 cm pot kept OUT of the POTS loop above
+# because its media is unique: marble + dolomite chips (dominant), a bit of bark, wet
+# charcoal. Handled explicitly in thermal_mass.census(). Volume fractions of the fill
+# (remainder = air void). HEIGHT is assumed — confirm; the ~6 kJ/K result is robust to it.
+PHRAG = {
+    "diam_cm": 16.0,
+    "height_cm": 15.0,      # ASSUMED standard round-pot depth — confirm
+    "fill_factor": 0.90,    # "full"
+    "vfrac_mineral": 0.50,  # marble + dolomite chips (dense)
+    "vfrac_charcoal": 0.15, # wet horticultural charcoal
+    "vfrac_bark": 0.10,     # "a bit of bark"
+    "vfrac_water": 0.22,    # interstitial + absorbed (kept wet)
+}
 
 # Bulk water/biomass terms (kg of water-equivalent)
 LIVE_SPHAGNUM_WATER_KG = 1.0   # 2 live-moss patches
